@@ -1,8 +1,9 @@
 # Silent Hill for Dreamcast
 
-A Sega Dreamcast port of *Silent Hill* (PlayStation, 1999), built on the
-[Silent Hill decompilation](https://github.com/shdecompilations/silent-hill-decomp) and the
-[Silent Hill PC port](https://github.com/SlickAmogus/silent-hill-decomp). The game logic is the
+A Sega Dreamcast port of *Silent Hill* (PlayStation, 1999), built on top of
+**[sh1pc](https://github.com/SlickAmogus/sh1pc)** by SlickAmogus, the multiplatform port based
+on the [Silent Hill PSX decompilation](https://github.com/shdecompilations/silent-hill-decomp)
+(PsyCross + Claude). The game logic is the
 original decompiled C code; the port replaces the PlayStation hardware layer with native
 Dreamcast code (PowerVR rendering, AICA audio, GD-ROM streaming, VMU).
 
@@ -57,7 +58,7 @@ Projects used:
 | Project | What it is | Link |
 |---|---|---|
 | silent-hill-decomp | Decompiled *Silent Hill* source code | https://github.com/shdecompilations/silent-hill-decomp |
-| Silent Hill PC port | Portable layer this port builds on (`pc_port/`, `xbox_port/`) | https://github.com/SlickAmogus/silent-hill-decomp |
+| sh1pc | Multiplatform port this one is built on (`pc_port/`, `xbox_port/`, decompiled `src/`) | https://github.com/SlickAmogus/sh1pc |
 | PsyCross | PsyQ compatibility layer (GTE), git submodule | https://github.com/SlickAmogus/PsyCross |
 | KallistiOS | Dreamcast SDK and SH-4 toolchain | https://github.com/KallistiOS/KallistiOS |
 | mkdcdisc | Writes the `.cdi` disc image | https://gitlab.com/simulant/mkdcdisc |
@@ -152,6 +153,6 @@ Portuguese in [`dc_port/README.md`](dc_port/README.md).
 
 ## License
 
-The port code (`dc_port/`, `build.sh`) is GPL-3.0-or-later, like the PC port it builds on.
+The port code (`dc_port/`, `build.sh`) is GPL-3.0-or-later, like sh1pc, the port it builds on.
 See [`LICENSE`](LICENSE) and [`COPYRIGHT.md`](COPYRIGHT.md) for what applies to each part of
 the tree (the decompiled code is not ours to license). *Silent Hill* is a trademark of Konami.

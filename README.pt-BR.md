@@ -1,8 +1,9 @@
 # Silent Hill para Dreamcast
 
-Port para Sega Dreamcast do *Silent Hill* (PlayStation, 1999), feito sobre a
-[decompilação do Silent Hill](https://github.com/shdecompilations/silent-hill-decomp) e o
-[port de PC do Silent Hill](https://github.com/SlickAmogus/silent-hill-decomp). A lógica do jogo
+Port para Sega Dreamcast do *Silent Hill* (PlayStation, 1999), feito em cima do
+**[sh1pc](https://github.com/SlickAmogus/sh1pc)** do SlickAmogus, o port multiplataforma baseado
+na [decompilação do Silent Hill de PSX](https://github.com/shdecompilations/silent-hill-decomp)
+(PsyCross + Claude). A lógica do jogo
 é o código C original decompilado; o port troca a camada de hardware do PlayStation por código
 nativo do Dreamcast (renderização no PowerVR, áudio na AICA, leitura do GD-ROM, VMU).
 
@@ -57,7 +58,7 @@ Projetos usados:
 | Projeto | O que é | Link |
 |---|---|---|
 | silent-hill-decomp | Código-fonte decompilado do *Silent Hill* | https://github.com/shdecompilations/silent-hill-decomp |
-| Port de PC do Silent Hill | Camada portável usada por este port (`pc_port/`, `xbox_port/`) | https://github.com/SlickAmogus/silent-hill-decomp |
+| sh1pc | Port multiplataforma sobre o qual este foi feito (`pc_port/`, `xbox_port/`, `src/` decompilado) | https://github.com/SlickAmogus/sh1pc |
 | PsyCross | Camada de compatibilidade PsyQ (GTE), submódulo git | https://github.com/SlickAmogus/PsyCross |
 | KallistiOS | SDK do Dreamcast e toolchain SH-4 | https://github.com/KallistiOS/KallistiOS |
 | mkdcdisc | Gera a imagem `.cdi` | https://gitlab.com/simulant/mkdcdisc |
@@ -152,7 +153,7 @@ Os detalhes internos do port (vídeo, áudio, memória, armadilhas do SH-4, prof
 
 ## Licença
 
-O código do port (`dc_port/`, `build.sh`) é GPL-3.0-or-later, como o port de PC em que se
-baseia. Veja [`LICENSE`](LICENSE) e [`COPYRIGHT.md`](COPYRIGHT.md) para o que vale em cada
+O código do port (`dc_port/`, `build.sh`) é GPL-3.0-or-later, como o sh1pc, o port em que
+se baseia. Veja [`LICENSE`](LICENSE) e [`COPYRIGHT.md`](COPYRIGHT.md) para o que vale em cada
 parte da árvore (o código decompilado não é nosso para licenciar). *Silent Hill* é marca
 registrada da Konami.
