@@ -1,0 +1,3 @@
+[submodule "pc_port/PsyCross"]
+	path = pc_port/PsyCross
+	url = https://github.com/SlickAmogus/PsyCross.git

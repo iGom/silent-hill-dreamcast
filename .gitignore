@@ -1,0 +1,6 @@
+dc_port/bin/
+dc_port/build/
+*.cdi
+*.PAK
+*.pak
+__pycache__/
