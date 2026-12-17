@@ -115,7 +115,7 @@ collect_srcs() {
     for f in $excl; do pat="$pat ! -name $f.c"; done
     find "$PCPORT/src" -maxdepth 1 -name '*.c' $pat
     find "$PCPORT/src/stubs" -name '*.c' ! -name 'map_overlay_stub.c'
-    find "$PCPORT/src/fmv" -maxdepth 1 -name 'mdec.c' -o -maxdepth 1 -name 'str_demux.c'
+    find "$PCPORT/src/fmv" -maxdepth 1 \( -name 'mdec.c' -o -name 'str_demux.c' \)
     # Mapas: cada um compilado com seus defines; os 42 vão linkados juntos
     # (SH_STATIC_MAPS). map0_s00 entra sem prefixo; os outros recebem o
     # prefixo <mapa>_ em todo símbolo global definido (ver prefix_maps).

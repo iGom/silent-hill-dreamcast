@@ -31,13 +31,14 @@ elif command -v cmd.exe >/dev/null 2>&1 && command -v wslpath >/dev/null 2>&1; t
 else
     RUN="$DC/build/cdi"
 fi
-mkdir -p "$RUN"
+CDI_OUT="${SH_DC_CDI_OUT:-$RUN}"
+mkdir -p "$RUN" "$CDI_OUT"
 [ -f "$DC/bin/silenthill.elf" ] || { echo "falta $DC/bin/silenthill.elf (rode dc_port/build_dc.sh)" >&2; exit 1; }
 ARGS=""
 for f in DISC.PAK XA.PAK FMV.PAK; do
     if [ -f "$RUN/$f" ]; then ARGS="$ARGS -f $RUN/$f"; else echo "aviso: sem $RUN/$f" >&2; fi
 done
-rm -f "$RUN/$NAME.cdi"
+rm -f "$CDI_OUT/$NAME.cdi"
 "$MKDCDISC" -q -N -e "$DC/bin/silenthill.elf" $ARGS -n SILENTHILL_DC -s "${SH_DC_SERIAL:-SHDC-00001}" \
-    -o "$RUN/$NAME.cdi"
-if command -v wslpath >/dev/null 2>&1; then wslpath -w "$RUN/$NAME.cdi"; else echo "$RUN/$NAME.cdi"; fi
+    -o "$CDI_OUT/$NAME.cdi"
+if command -v wslpath >/dev/null 2>&1; then wslpath -w "$CDI_OUT/$NAME.cdi"; else echo "$CDI_OUT/$NAME.cdi"; fi

@@ -32,6 +32,8 @@ uint32_t ShDc_AicaInit(int voices, uint32_t bytes)
     if (voices > MAX_VOICES)
         voices = MAX_VOICES;
     snd_init();
+    /* KOS requires a balanced queue stop/start pair. */
+    snd_sh4_to_aica_stop();
     snd_sh4_to_aica_start();
     s_base = snd_mem_malloc(bytes);
     if (!s_base)

@@ -124,7 +124,6 @@ unsigned long long ShDc_CycleCounter(void)
 
 /* --------------------------------------------------------- memory map */
 
-extern char end[];
 
 static void Dc_MemReport(const char* tag)
 {
